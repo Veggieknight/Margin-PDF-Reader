@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Margin</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Caveat:wght@500&family=Dancing+Script:wght@500&family=Homemade+Apple&display=swap">
+<style>
+:root{color-scheme:light dark;--desk:light-dark(#e3e3e1,#161617);--bar:light-dark(#fff,#232325);--ink:light-dark(#18181a,#f2f2f0);--soft:light-dark(#5d5d61,#a9a9ad);--line:light-dark(#d3d3d0,#3b3b3f);--red:light-dark(#c8233a,#ff6b7c);--tint:light-dark(#fbe9ec,#43252b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden],.solo .cl{display:none!important}.solo #dSrc{height:fit-content}
+.hiddenCanvasElement{position:absolute;top:0;left:0;width:0;height:0;display:none}
+html,body{height:100%}
+body{margin:0;background:var(--desk);color:var(--ink);font:16px/1.45 "Instrument Sans",system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;border-radius:8px;min-height:44px;padding:0 12px;touch-action:manipulation}
+button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+.pri{background:var(--red);color:light-dark(#fff,#1b0a0d);font-weight:600}
+.sec{border:1px solid var(--line)}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--bar);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:2px;padding:4px 8px;flex:none}
+header h1{flex:1;font-size:15px;font-weight:500;margin:0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header .ic{width:44px;padding:0;display:grid;place-items:center;flex:none}
+header .on{color:var(--red)}
+.dtabs{background:var(--bar);border-bottom:1px solid var(--line);display:flex;gap:6px;padding:5px 8px;overflow-x:auto;flex:none;scrollbar-width:none}.dtabs::-webkit-scrollbar{display:none}
+.tab{display:flex;align-items:center;flex:none;border:1px solid var(--line);border-radius:8px}.tab.on{background:var(--tint);border-color:var(--red)}
+.tab .tn{display:block;min-height:40px;max-width:190px;padding:0 2px 0 12px;font-size:14px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tab.on .tn{font-weight:600}
+.tab .tx{min-height:40px;width:36px;padding:9px 0 0;font-size:19px;line-height:1;color:var(--soft);flex:none}.dtabs .tp{min-height:40px;width:44px;padding:8px 0 0;font-size:21px;line-height:1;flex:none;border:1px solid var(--line)}
+.tip{background:var(--tint);padding:6px 14px;font-size:14px;display:flex;gap:10px;align-items:center;flex:none}
+.tip span{flex:1}.tip button{min-height:36px;text-decoration:underline}
+#menu{position:fixed;top:52px;right:8px;z-index:20;background:var(--bar);border:1px solid var(--line);border-radius:12px;padding:6px;display:grid;min-width:230px;box-shadow:0 8px 30px #0004}
+#menu button{text-align:left;min-height:48px}#menu button:hover{background:var(--tint)}
+@media(max-width:559px){#bFind{display:none}}
+.find{background:var(--bar);border-bottom:1px solid var(--line);display:flex;gap:4px;padding:4px 8px;align-items:center;flex:none}
+.find input{flex:1;height:44px;border:1px solid var(--line);border-radius:8px;background:var(--desk);padding:0 12px}
+.find output{font-size:14px;color:var(--soft);white-space:nowrap}
+</style>
+<header>
+  <button class="ic" id="bPages" aria-label="Pages"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="8"/><rect x="13.5" y="3" width="7.5" height="8"/><rect x="3" y="14" width="7.5" height="7"/><rect x="13.5" y="14" width="7.5" height="7"/></svg></button>
+  <h1 id="name">Margin</h1>
+  <button class="ic" id="bUndo" aria-label="Undo" disabled><svg class="i" viewBox="0 0 24 24"><path d="M8 4 3.5 8.5 8 13M4 8.5h10a6 6 0 0 1 0 12h-3"/></svg></button>
+  <button class="ic" id="bRedo" aria-label="Redo" disabled><svg class="i" viewBox="0 0 24 24"><path d="m16 4 4.5 4.5L16 13M20 8.5H10a6 6 0 0 0 0 12h3"/></svg></button>
+  <button class="ic" id="bFind" aria-label="Find in document"><svg class="i" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
+  <button class="ic" id="bListen" aria-label="Listen"><svg class="i" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.500 9.5zM15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></button>
+  <button class="ic" id="bOpen" aria-label="Open a PDF"><svg class="i" viewBox="0 0 24 24"><path d="M3 19V5h6l2 2.500h8V10M3 19l3-9h16l-3 9z"/></svg></button>
+  <button class="ic" id="bMore" aria-label="More" aria-haspopup="true" aria-expanded="false"><svg class="i" viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
+  <button class="pri" id="bSave">Save</button>
+</header>
+<nav class="dtabs" id="tabs" role="tablist" aria-label="Open documents" hidden></nav>
+<div id="menu" hidden><button id="mFind">Find in document</button><button id="mNotes">Notes and highlights</button><button id="mAsk" class="cl">Ask Claude</button><button id="mOcr" class="cl">Recognize scanned text</button><button id="mInstall" hidden>Install Margin on this computer</button></div>
+<div class="tip" id="tip" hidden><span>Practice document. Try anything on it.</span><button id="tipOpen">Open your PDF</button></div>
+<div class="find" id="find" hidden><input id="q" type="search" placeholder="Find in document" aria-label="Find"><output id="qn"></output><button id="qPrev" aria-label="Previous match">‹</button><button id="qNext" aria-label="Next match">›</button><button id="qX">Done</button></div>
+<style>
+main{touch-action:pan-x pan-y;flex:1;overflow:auto;position:relative;-webkit-overflow-scrolling:touch;padding:12px 0 24px;overscroll-behavior:contain}
+.pg{display:flex;margin:0 auto 14px;width:max-content;background:var(--bar)}
+.sheet{position:relative;background:#fff;overflow:hidden;flex:none}
+.sheet canvas{position:absolute;inset:0;width:100%;height:100%}
+.ov{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;touch-action:manipulation;overflow:hidden}
+.ov>.obj>*{pointer-events:auto;cursor:pointer}
+.ov .sel{pointer-events:auto;cursor:move;touch-action:none}.ov .grip{cursor:nwse-resize}
+main[data-tool]:not([data-tool=read]) .ov{pointer-events:all;cursor:crosshair}
+main[data-tool]:not([data-tool=read]) .fm{pointer-events:none}
+main:is([data-tool=hl],[data-tool=pen],[data-tool=red]) .ov{touch-action:pinch-zoom}
+.sheet{isolation:isolate}.ul{position:absolute;inset:0;width:100%;height:100%;z-index:2;mix-blend-mode:multiply;pointer-events:none}.ul .hls rect{pointer-events:auto;cursor:pointer}
+.fm{position:absolute;inset:0;z-index:2;pointer-events:none}
+.fm>*{position:absolute;pointer-events:auto;margin:0;padding:0 2px;transform-origin:center;border:1px solid #c8233a55;border-radius:2px;background:#fdf1f3cc;color:#111;font-family:Helvetica,Arial,sans-serif;color-scheme:light;line-height:1.15;resize:none}
+.fm>button{min-height:0;display:grid;place-items:center;padding:0;font-weight:700}.fm>.rad{border-radius:50%}
+.ed{position:absolute;z-index:5;transform-origin:0 0;border:0;outline:1.500px dashed #c8233a;background:#fffc;padding:0;margin:0;resize:none;overflow:hidden;font-family:Helvetica,Arial,sans-serif;line-height:1.2;white-space:pre;color-scheme:light}
+.textLayer{position:absolute;inset:0;overflow:clip;line-height:1;text-align:initial;text-size-adjust:none;-webkit-text-size-adjust:none;transform-origin:0 0;z-index:1;--min-font-size:1;--text-scale-factor:calc(var(--total-scale-factor)*var(--min-font-size));--min-font-size-inv:calc(1/var(--min-font-size))}
+.textLayer :is(span,br){color:transparent;position:absolute;white-space:pre;cursor:text;transform-origin:0 0}
+.textLayer>:not(.markedContent),.textLayer .markedContent span:not(.markedContent){--font-height:0;--scale-x:1;--rotate:0deg;font-size:calc(var(--text-scale-factor)*var(--font-height));transform:rotate(var(--rotate)) scaleX(var(--scale-x)) scale(var(--min-font-size-inv))}
+.textLayer .markedContent{display:contents}
+.textLayer ::selection{background:#c8233a44}
+.mg{width:220px;position:relative;border-left:2px solid var(--red);flex:none;overflow:hidden}
+.mg button{position:absolute;left:8px;right:8px;width:204px;min-height:36px;text-align:left;padding:4px 8px;font-size:14px;line-height:1.35;border-radius:4px;white-space:pre-wrap;overflow-wrap:anywhere;border-top:1px solid var(--line)}
+.mg b{color:var(--red)}
+.load{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:var(--soft);padding:20px}
+.drop::after{content:"Drop to open";position:absolute;inset:12px;border:3px dashed var(--red);display:grid;place-items:center;font-size:28px;z-index:9;background:var(--tint)}
+</style>
+<main id="doc" data-tool="read"><p class="load">Opening Margin…</p></main>
+<style>
+.lis{background:var(--bar);border-top:1px solid var(--line);padding:6px 10px;flex:none;display:grid;gap:4px}
+.lis>div{display:flex;align-items:center;gap:6px;justify-content:center;flex-wrap:wrap}
+.lis select{height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bar);padding:0 8px;max-width:100%}
+#lVoice{flex:1 1 180px;max-width:340px}
+#lPlay{min-width:92px}
+#lMsg{font-size:14px;color:var(--soft);text-align:center;margin:0}
+.opt{background:var(--bar);border-top:1px solid var(--line);display:flex;gap:4px;align-items:center;padding:2px 10px;overflow-x:auto;flex:none;min-height:48px}
+.opt .sec[aria-pressed=true]{border-color:var(--red);color:var(--red);background:var(--tint)}.opt>*{flex:none}.opt p{margin:0 6px 0 2px;font-size:14px;color:var(--soft);flex:0 1 auto;min-width:150px}
+.sw{width:44px;padding:0;display:grid;place-items:center}.sw i{width:24px;height:24px;border-radius:50%;border:1px solid #0003}.sw[aria-pressed=true] i{outline:2px solid var(--ink);outline-offset:2px}
+nav{background:var(--bar);border-top:1px solid var(--line);display:flex;overflow-x:auto;flex:none;padding:2px 6px env(safe-area-inset-bottom,0);scrollbar-width:none}
+nav button{flex:1 0 66px;padding:5px 2px 4px;font-size:13px;display:grid;justify-items:center;gap:1px;color:var(--soft);border-radius:8px}
+nav button[aria-pressed=true]{color:var(--red);background:var(--tint);font-weight:600}
+.zoom{position:absolute;right:10px;bottom:10px;display:flex;background:var(--bar);border:1px solid var(--line);border-radius:10px;z-index:4}.zoom button{width:44px;padding:0;font-size:20px}
+.wrap{flex:1;display:flex;flex-direction:column;position:relative;min-height:0}
+@media(max-width:480px){header .ic{width:38px}header h1{margin:0 2px;font-size:14px}}
+</style>
+<div class="lis" id="lis" hidden>
+  <div><button class="sec" id="lBack" aria-label="Back a passage">« Back</button><button class="pri" id="lPlay">Play</button><button class="sec" id="lFwd" aria-label="Skip a passage">Skip »</button><select id="lRate" aria-label="Speed"><option value=".8">0.8×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option><option value="1.5">1.5×</option><option value="1.75">1.75×</option></select></div>
+  <div><select id="lVoice" aria-label="Voice"></select><select id="lModel" aria-label="Quality"><option value="eleven_flash_v2_5">Standard</option><option value="eleven_multilingual_v2">Best (2× credits)</option></select><button class="sec" id="lOpt">Options</button></div>
+  <p id="lMsg" role="status"></p>
+</div>
+<div class="opt" id="opt" hidden></div>
+<nav id="tools" aria-label="Tools"></nav>
+<style>
+dialog{border:0;border-radius:14px;background:var(--bar);color:var(--ink);padding:18px;width:min(480px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto}
+dialog::backdrop{background:#0007}
+dialog h2{margin:0 0 10px;font-size:21px;line-height:1.15;font-weight:600}
+dialog p{margin:8px 0;font-size:15px;color:var(--soft)}
+dialog label{display:flex;gap:10px;align-items:center;min-height:44px}
+dialog input[type=text],dialog input[type=password],dialog textarea{width:100%;border:1px solid var(--line);border-radius:8px;background:var(--desk);padding:10px 12px}
+dialog input[type=radio],dialog input[type=checkbox]{width:20px;height:20px;accent-color:var(--red);flex:none}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}#dSave .row button{flex:1 1 auto}.row .end{margin-left:auto}#opAdd[hidden]+#opNew{margin-left:auto}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:12px}.tabs button[aria-selected=true]{border-bottom:3px solid var(--red);border-radius:0;font-weight:600}
+#pad{width:100%;aspect-ratio:2.6;background:#fff;border:1px solid var(--line);border-radius:8px;touch-action:none;display:block}
+.faces button{display:block;width:100%;background:#fff;color:#14213d;border:1px solid var(--line);font-size:32px;min-height:64px;margin-top:6px;overflow:hidden;white-space:nowrap}.faces button[aria-pressed=true]{outline:3px solid var(--red)}
+#dPages{width:min(1000px,calc(100vw - 16px));height:calc(100dvh - 16px);max-height:none;padding:0;overflow:hidden}
+#dPages[open]{display:flex;flex-direction:column}
+#dSrc,.big{width:min(620px,calc(100vw - 16px));height:min(760px,calc(100dvh - 16px));max-height:none;padding:0;overflow:hidden}
+#dSrc[open],.big[open]{display:flex;flex-direction:column}
+#dSrc{height:fit-content;max-height:min(760px,calc(100dvh - 72px))}#dSrc.tall{height:min(760px,calc(100dvh - 72px))}   /* as small as its contents until a Drive list is showing */
+#ntList{flex:1;overflow:auto;padding:4px 10px 12px}#ntList h3{font-size:14px;color:var(--soft);font-weight:500;margin:14px 4px 4px}
+#ntList button{display:flex;gap:10px;width:100%;text-align:left;padding:8px;line-height:1.4;align-items:flex-start;min-height:44px}#ntList button:hover{background:var(--tint)}
+#ntList i{flex:none;width:6px;align-self:stretch;border-radius:3px;background:var(--red)}#ntList span{flex:1;overflow-wrap:anywhere}
+#ntMsg{margin:0;padding:0 14px 8px}#ntMsg:empty{display:none}#ntRaw{margin:0 12px 8px;width:auto}
+#chat{flex:1;overflow:auto;padding:14px;display:grid;gap:10px;align-content:start}
+.bub{padding:10px 12px;border-radius:12px;max-width:94%;overflow-wrap:anywhere;line-height:1.45}.bub.you{justify-self:end;background:var(--tint)}.bub.cl{background:var(--desk)}
+.bub p,.bub h4,.bub ul{margin:0 0 6px;color:inherit;font-size:16px}.bub>:last-child{margin-bottom:0}.bub ul{padding-left:20px}.bub h4{font-weight:600}
+.bub details{border-top:1px solid var(--line);padding:8px 0}.bub summary{cursor:pointer;min-height:32px;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}.bub details p{margin:6px 0 0 18px;color:var(--soft)}
+.bub.err{background:none;color:var(--soft);font-size:14px;padding:0 4px}
+#askF{display:flex;gap:8px;padding:8px 10px;border-top:1px solid var(--line);align-items:flex-end}#askQ{flex:1;resize:none;max-height:120px}
+.sn{display:grid;grid-template-columns:104px 1fr;gap:6px;margin-bottom:6px}.sn textarea{resize:vertical;min-height:44px}
+dialog h3{font-size:16px;font-weight:600;margin:16px 0 4px}
+.dev{padding:12px 14px;display:flex;gap:8px;flex-wrap:wrap;flex:none}.dev button{flex:1 1 200px}
+.gd{flex:1;display:flex;flex-direction:column;min-height:0;border-top:1px solid var(--line)}
+.gd .tabs{margin:0;padding:0 8px;flex:none}.gq{padding:10px 14px 6px;display:grid;gap:4px;flex:none}
+.gq input{height:44px;width:100%;border:1px solid var(--line);border-radius:8px;background:var(--desk);padding:0 12px}
+#gBack{justify-self:start;padding:0 4px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#gList{flex:1;overflow:auto;padding:0 6px 14px}
+#gList>button{display:flex;gap:12px;align-items:center;width:100%;text-align:left;min-height:58px;padding:6px 8px;border-radius:8px}
+#gList>button:hover{background:var(--tint)}#gList>button svg{flex:none;color:var(--soft)}#gList>button.pdf svg{color:var(--red)}
+#gList span{flex:1}#gList b{font-weight:500;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;line-height:1.3}#gList small{font-size:13px;color:var(--soft)}
+#gList>#gMore{justify-content:center;color:var(--red);font-weight:600}
+#gMsg{margin:0;padding:6px 14px 12px;flex:none}#gMsg:empty{display:none}
+.ph{padding:12px 14px 8px;display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line)}.ph h2{margin:0;flex:1}
+#grid{flex:1;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;padding:14px;background:var(--desk);align-content:start}
+.th{background:var(--bar);border-radius:8px;padding:6px;border:3px solid transparent}.th.on{border-color:var(--red)}.th.drag{opacity:.4}
+.th .pic{height:150px;display:grid;place-items:center;width:100%;padding:0;background:none}
+.th canvas{max-width:100%;max-height:146px;background:#fff;box-shadow:0 0 0 1px #0002}
+.th div{display:flex;align-items:center;justify-content:space-between;font-size:14px}
+.th .hd{touch-action:none;cursor:grab;letter-spacing:2px;color:var(--soft)}
+.pa{display:flex;overflow-x:auto;gap:6px;padding:8px 10px;border-top:1px solid var(--line)}.pa button{flex:none}
+#toast{position:fixed;left:50%;top:64px;transform:translateX(-50%);background:var(--ink);color:var(--bar);padding:10px 16px;border-radius:10px;font-size:15px;z-index:50;width:max-content;max-width:calc(100vw - 32px);text-align:center;border:0;margin:0}
+</style>
+<dialog id="dSig" aria-labelledby="sigT"><h2 id="sigT">Your signature</h2>
+  <div class="tabs" role="tablist"><button role="tab" data-t="draw">Draw</button><button role="tab" data-t="type">Type</button><button role="tab" data-t="photo">Photo</button></div>
+  <div data-p="draw"><canvas id="pad" width="1040" height="400"></canvas><button id="padX">Clear</button></div>
+  <div data-p="type" hidden><input type="text" id="sigText" placeholder="Type it here" aria-label="Text of the signature" autocomplete="off"><div class="faces" id="faces"></div></div>
+  <div data-p="photo" hidden><p>Sign white paper in dark ink and take a photo. The paper is removed for you.</p><input type="file" id="sigFile" accept="image/*"><canvas id="photo" width="10" height="10" style="max-width:100%;margin-top:10px;background:#fff"></canvas></div>
+  <label><input type="checkbox" id="sigKeep" checked>Remember it on this device only</label>
+  <div class="row"><button class="sec" id="sigX">Cancel</button><button class="pri end" id="sigOK">Use it</button></div></dialog>
+<dialog id="dNote" aria-labelledby="noteT"><h2 id="noteT">Note</h2><textarea id="noteText" rows="5" aria-label="Note text"></textarea><div class="row"><button class="sec" id="noteDel">Delete</button><button class="sec end" id="noteX">Cancel</button><button class="pri" id="noteOK">Keep note</button></div></dialog>
+<dialog id="dPass" aria-labelledby="passT"><h2 id="passT">This PDF needs its password</h2><p id="passM"></p><input type="password" id="passV" aria-label="PDF password" autocomplete="off"><div class="row"><button class="sec" id="passX">Cancel</button><button class="pri end" id="passOK">Open</button></div></dialog>
+<dialog id="dSave" aria-labelledby="saveT"><h2 id="saveT">Save a new copy</h2>
+  <input type="text" id="svName" aria-label="File name" autocomplete="off">
+  <div id="svNotes"><p>Margin notes</p><label><input type="radio" name="nt" id="ntY" checked>Print them in a wider margin</label><label><input type="radio" name="nt" id="ntN">Leave them out</label></div>
+  <p id="svInfo"></p><p id="svMsg" role="status"></p>
+  <div class="row"><button class="sec" id="svX">Cancel</button><button class="sec end" id="svDrive">Google Drive</button><button class="pri" id="svOK">Download</button></div></dialog>
+<dialog id="dOpen" aria-labelledby="openT"><h2 id="openT">Open</h2><p id="openP"></p><div class="row"><button class="sec" id="opX">Cancel</button><button class="sec end" id="opAdd"></button><button class="pri" id="opNew"></button></div></dialog>
+<dialog id="dSrc" aria-labelledby="srcT"><div class="ph"><h2 id="srcT">Open a document</h2><button id="srcX">Close</button></div>
+  <div class="dev"><button class="pri" id="srcDev">From this device</button><button class="sec" id="srcSample">Try the practice document</button></div>
+  <div class="gd cl"><div class="tabs" role="tablist" aria-label="Google Drive" id="gTabs"><button role="tab" data-g="recent">Recent in Drive</button><button role="tab" data-g="root">My Drive</button><button role="tab" data-g="shared">Shared</button></div>
+    <div class="gq"><input type="search" id="gq" placeholder="Search Drive by name" aria-label="Search Google Drive by name" autocomplete="off"><button id="gBack" hidden></button></div>
+    <p id="gMsg" role="status"></p><div id="gList"></div></div></dialog>
+<dialog id="dNotes" class="big" aria-labelledby="ntT"><div class="ph"><h2 id="ntT">Notes and highlights</h2><button id="ntX">Close</button></div><div id="ntList"></div><p id="ntMsg" role="status"></p><textarea id="ntRaw" hidden readonly rows="6" aria-label="Your notes as text"></textarea>
+  <div class="pa"><button class="pri" id="ntCopy">Copy all</button><button class="sec" id="ntSave">Save as a text file</button></div></dialog>
+<dialog id="dAsk" class="big" aria-labelledby="askT"><div class="ph"><h2 id="askT">Ask Claude</h2><button id="askNew">Clear</button><button id="askX">Close</button></div>
+  <div id="chat" aria-live="polite"></div>
+  <div class="pa" id="askChips"><button class="sec" data-q="sum">Summarize</button><button class="sec" data-q="key">Key points</button><button class="sec" data-q="quiz">Quiz me</button><button class="sec" data-q="simple">Explain simply</button></div>
+  <form id="askF"><textarea id="askQ" rows="1" placeholder="Ask about this document" aria-label="Your question"></textarea><button class="pri" id="askGo">Ask</button><button type="button" class="sec" id="askStop" hidden>Stop</button></form></dialog>
+<dialog id="dSnip" aria-labelledby="snT"><h2 id="snT">Your snippets</h2><p>Text you type often, placed with one tap. Kept on this device only.</p><div id="snRows"></div><button class="sec" id="snAdd">Add another</button>
+  <div class="row"><button class="sec" id="snX">Cancel</button><button class="pri end" id="snOK">Save</button></div></dialog>
+<dialog id="dOcr" aria-labelledby="ocT"><h2 id="ocT">Recognize scanned text</h2><p id="ocInfo"></p><p id="ocMsg" role="status"></p>
+  <div class="row"><button class="sec" id="ocX">Close</button><button class="sec end" id="ocStop" hidden>Stop</button><button class="sec" id="ocOne">This page</button><button class="pri" id="ocAll">All scanned pages</button></div></dialog>
+<dialog id="dLis" aria-labelledby="loT"><h2 id="loT">Listening options</h2>
+  <h3>Your recordings</h3><p>Play a recording of this document that you already have, and follow along.</p><div id="recList"></div>
+  <button class="sec" id="recAdd">Add a recording</button><input type="file" id="recFile" multiple hidden><p>Choose the MP3 from this device. If it is in Google Drive, pick Google Drive in the file chooser, or save it to this device first.</p><p id="recMsg" role="status"></p>
+  <div class="cl" id="auBox"><h3>Sound</h3><label><input type="radio" name="au" id="auFast">Faster loading</label><label><input type="radio" name="au" id="auCrisp">Crisper sound, a little slower to start</label></div>
+  <label><input type="checkbox" id="lRefs">Skip the reference list</label>
+  <button class="sec" id="lRestart">Start from the beginning</button>
+  <h3 class="cl">Save as MP3</h3><p id="mpNo" class="cl" hidden>Saving an MP3 needs an ElevenLabs voice.</p>
+  <div id="mpBox" class="cl"><label><input type="radio" name="mp" id="mpHeard" checked><span id="mpHeardT">What is ready so far (free)</span></label><label><input type="radio" name="mp" id="mpAll"><span id="mpAllT">The whole document</span></label><p id="mpMsg" role="status"></p></div>
+  <div class="row"><button class="sec" id="lisX">Close</button><button class="sec end" id="mpStop" hidden>Stop</button><button class="pri cl" id="mpGo">Save MP3</button></div></dialog>
+<dialog id="dPages" aria-labelledby="pgT"><div class="ph"><h2 id="pgT">Pages</h2><button id="pAll">Select all</button><button class="pri" id="pDone">Done</button></div><div id="grid"></div>
+  <div class="pa"><button class="sec" id="pAdd">Add pages</button><button class="sec" id="pRot">Rotate</button><button class="sec" id="pUp">Move earlier</button><button class="sec" id="pDn">Move later</button><button class="sec" id="pSplit">Save selected</button><button class="sec" id="pDel">Delete</button><button class="sec" id="pClose">Close document</button></div></dialog>
+<input type="file" id="file" accept="application/pdf,.pdf,image/png,image/jpeg" multiple hidden>
+<div id="toast" popover="manual" role="status" hidden></div>
+<script src="lib/pdf-lib.min.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
